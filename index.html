@@ -1,65 +1,165 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blood Donation App</title>
 
 <style>
+*{
+    box-sizing:border-box;
+}
+
 body{
-margin:0;
-font-family:Arial;
-background:#f5f5f5;
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    color:#222;
 }
+
 header{
-background:#d32f2f;
-color:white;
-text-align:center;
-padding:25px 10px;
+    background:#d90000;
+    color:white;
+    text-align:center;
+    padding:20px 10px;
 }
+
+header h1{
+    margin:0;
+    font-size:30px;
+}
+
+header p{
+    margin:6px 0 0;
+    font-size:17px;
+}
+
 nav{
-background:white;
-padding:10px;
-text-align:center;
+    background:white;
+    padding:10px;
+    text-align:center;
+    box-shadow:0 2px 5px #bbb;
 }
+
 nav button{
-background:white;
-color:#d32f2f;
-border:0;
-padding:10px;
-font-weight:bold;
+    background:#d90000;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    margin:4px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
 }
-section{
-background:white;
-margin:15px;
-padding:20px;
-border-radius:15px;
+
+nav button:hover{
+    background:#a80000;
 }
-input,select{
-width:100%;
-padding:12px;
-margin:7px 0;
-box-sizing:border-box;
-}
+
 .main{
-width:100%;
-padding:13px;
-background:#d32f2f;
-color:white;
-border:0;
-border-radius:8px;
-margin-top:8px;
-font-size:16px;
+    max-width:850px;
+    margin:30px auto;
+    padding:0 15px;
 }
+
 .page{
-display:none;
+    display:none;
 }
-.show{
-display:block;
+
+.page.active{
+    display:block;
 }
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 3px 12px #ccc;
+    margin-bottom:20px;
+}
+
+h2{
+    text-align:center;
+    color:#c90000;
+}
+
+input,select{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+.action{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:6px;
+    background:#d90000;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+.action:hover{
+    background:#a80000;
+}
+
 .donor{
-background:#fff0f0;
-padding:12px;
-margin-top:10px;
-border-radius:8px;
+    border-left:5px solid #d90000;
+    background:#fafafa;
+    padding:15px;
+    margin:12px 0;
+    border-radius:6px;
+}
+
+.donor h3{
+    color:#c90000;
+    margin:0 0 8px;
+}
+
+.call{
+    background:green;
+    color:white;
+    border:0;
+    padding:9px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.count{
+    text-align:center;
+    background:#fff0f0;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.count strong{
+    display:block;
+    font-size:45px;
+    color:#d90000;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+}
+
+.success{
+    background:#e7ffe7;
+    color:green;
+    padding:12px;
+    border-radius:6px;
+    margin-top:10px;
+    display:none;
 }
 </style>
 </head>
@@ -67,185 +167,328 @@ border-radius:8px;
 <body>
 
 <header>
-<h1>🩸 Blood Donation</h1>
-<p>Donate Blood • Save Lives ❤️</p>
+    <h1>🩸 Blood Donation App</h1>
+    <p>Donate Blood • Save Lives</p>
 </header>
 
 <nav>
-<button onclick="page('home')">🏠 Home</button>
-<button onclick="page('find')">🔍 Find</button>
-<button onclick="page('donate')">👤 Donate</button>
-<button onclick="page('emergency')">🆘 Emergency</button>
+    <button onclick="showPage('home')">🏠 Home</button>
+    <button onclick="showPage('find')">🔍 Find Donor</button>
+    <button onclick="showPage('register')">👤 Become Donor</button>
+    <button onclick="showPage('donors')">📊 Donors</button>
+    <button onclick="showPage('emergency')">🆘 Emergency</button>
 </nav>
 
-<section id="home" class="page show">
-<h2>Welcome ❤️</h2>
-<p>Help save lives by donating blood.</p>
+<div class="main">
 
-<button class="main" onclick="page('find')">
-🩸 Find Blood
-</button>
+<!-- HOME -->
+<section id="home" class="page active">
+    <div class="card">
+        <h2>❤️ Welcome</h2>
 
-<button class="main" onclick="page('donate')">
-👤 Become a Donor
-</button>
+        <p>
+            Welcome to our Blood Donation System.
+        </p>
 
-<button class="main" onclick="page('emergency')">
-🆘 Emergency Request
-</button>
+        <p>
+            This platform helps people find blood donors
+            according to their blood group.
+        </p>
+
+        <p>
+            You can register as a donor, search for donors
+            and send emergency blood requests.
+        </p>
+
+        <button class="action" onclick="showPage('register')">
+            👤 Become a Donor
+        </button>
+    </div>
 </section>
 
+<!-- FIND DONOR -->
 <section id="find" class="page">
-<h2>🔍 Find Blood Donor</h2>
+    <div class="card">
+        <h2>🔍 Find Blood Donor</h2>
 
-<select id="search">
-<option value="">Select Blood Group</option>
-<option>A+</option>
-<option>A-</option>
-<option>B+</option>
-<option>B-</option>
-<option>AB+</option>
-<option>AB-</option>
-<option>O+</option>
-<option>O-</option>
-</select>
+        <select id="searchGroup">
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
 
-<button class="main" onclick="findDonor()">Search Donor</button>
+        <button class="action" onclick="searchDonor()">
+            Search Donor
+        </button>
 
-<div id="result"></div>
+        <div id="searchResults"></div>
+    </div>
 </section>
 
-<section id="donate" class="page">
-<h2>👤 Become a Donor</h2>
+<!-- REGISTER -->
+<section id="register" class="page">
+    <div class="card">
+        <h2>👤 Become a Donor</h2>
 
-<input id="name" placeholder="Name">
-<input id="phone" placeholder="Phone Number">
-<input id="city" placeholder="City">
+        <input type="text" id="name" placeholder="Name">
 
-<select id="blood">
-<option value="">Select Blood Group</option>
-<option>A+</option>
-<option>A-</option>
-<option>B+</option>
-<option>B-</option>
-<option>AB+</option>
-<option>AB-</option>
-<option>O+</option>
-<option>O-</option>
-</select>
+        <input type="tel" id="phone" placeholder="Phone Number">
 
-<button class="main" onclick="addDonor()">
-Register Donor
-</button>
+        <input type="text" id="city" placeholder="City">
+
+        <select id="bloodGroup">
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <button class="action" onclick="registerDonor()">
+            Register Donor
+        </button>
+
+        <div id="success" class="success">
+            Donor registered successfully!
+        </div>
+    </div>
 </section>
 
+<!-- DONORS -->
+<section id="donors" class="page">
+    <div class="card">
+
+        <h2>📊 Registered Donors</h2>
+
+        <div class="count">
+            <strong id="donorCount">0</strong>
+            Total Registered Donors
+        </div>
+
+        <div id="donorList"></div>
+
+    </div>
+</section>
+
+<!-- EMERGENCY -->
 <section id="emergency" class="page">
-<h2>🆘 Emergency Blood Request</h2>
+    <div class="card">
 
-<input id="patient" placeholder="Patient Name">
-<input id="hospital" placeholder="Hospital Name">
-<input id="contact" placeholder="Contact Number">
+        <h2>🆘 Emergency Blood Request</h2>
 
-<select id="needed">
-<option value="">Required Blood Group</option>
-<option>A+</option>
-<option>A-</option>
-<option>B+</option>
-<option>B-</option>
-<option>AB+</option>
-<option>AB-</option>
-<option>O+</option>
-<option>O-</option>
-</select>
+        <input type="text" id="patientName"
+               placeholder="Patient Name">
 
-<button class="main" onclick="requestBlood()">
-Send Request
-</button>
+        <input type="text" id="requiredGroup"
+               placeholder="Required Blood Group">
+
+        <input type="text" id="hospital"
+               placeholder="Hospital Name">
+
+        <input type="tel" id="emergencyPhone"
+               placeholder="Contact Number">
+
+        <button class="action" onclick="sendRequest()">
+            Send Emergency Request
+        </button>
+
+        <div id="requestMessage" class="success">
+            Emergency request submitted successfully!
+        </div>
+
+    </div>
 </section>
+
+</div>
+
+<footer>
+    <div>🩸 Blood Donation App</div>
+    <div>Donate Blood • Save Lives</div>
+</footer>
 
 <script>
 
-let donors=JSON.parse(localStorage.getItem("donors"))||[];
+let donors = JSON.parse(localStorage.getItem("donors")) || [
+    {
+        name:"Ashok",
+        phone:"",
+        city:"Mumbai",
+        blood:"A+"
+    },
+    {
+        name:"Abhishek pal",
+        phone:"",
+        city:"Mumbai",
+        blood:"A-"
+    }
+];
 
-function page(x){
-document.querySelectorAll(".page").forEach(function(p){
-p.classList.remove("show");
-});
-document.getElementById(x).classList.add("show");
+function saveDonors(){
+    localStorage.setItem("donors",JSON.stringify(donors));
 }
 
-function addDonor(){
+function showPage(page){
 
-let n=document.getElementById("name").value;
-let p=document.getElementById("phone").value;
-let c=document.getElementById("city").value;
-let b=document.getElementById("blood").value;
+    document.querySelectorAll(".page")
+    .forEach(function(p){
+        p.classList.remove("active");
+    });
 
-if(n===""||p===""||c===""||b===""){
-alert("Please fill all details");
-return;
+    document.getElementById(page)
+    .classList.add("active");
+
+    if(page==="donors"){
+        displayDonors();
+    }
 }
 
-donors.push({name:n,phone:p,city:c,blood:b});
+function registerDonor(){
 
-localStorage.setItem("donors",JSON.stringify(donors));
+    let name=document.getElementById("name").value.trim();
+    let phone=document.getElementById("phone").value.trim();
+    let city=document.getElementById("city").value.trim();
+    let blood=document.getElementById("bloodGroup").value;
 
-alert("Donor registered successfully!");
+    if(name==="" || phone==="" || city==="" || blood===""){
+        alert("Please fill all details.");
+        return;
+    }
 
-document.getElementById("name").value="";
-document.getElementById("phone").value="";
-document.getElementById("city").value="";
-document.getElementById("blood").value="";
+    donors.push({
+        name:name,
+        phone:phone,
+        city:city,
+        blood:blood
+    });
 
-page("find");
+    saveDonors();
+
+    document.getElementById("success").style.display="block";
+
+    document.getElementById("name").value="";
+    document.getElementById("phone").value="";
+    document.getElementById("city").value="";
+    document.getElementById("bloodGroup").value="";
+
+    displayDonors();
 }
 
-function findDonor(){
+function displayDonors(){
 
-let b=document.getElementById("search").value;
-let r=document.getElementById("result");
+    document.getElementById("donorCount")
+    .innerText=donors.length;
 
-if(b===""){
-alert("Select blood group");
-return;
+    let list=document.getElementById("donorList");
+
+    list.innerHTML="";
+
+    donors.forEach(function(donor){
+
+        let div=document.createElement("div");
+
+        div.className="donor";
+
+        div.innerHTML=`
+            <h3>👤 ${donor.name}</h3>
+            <p>🩸 Blood Group: ${donor.blood}</p>
+            <p>📍 City: ${donor.city}</p>
+            <button class="call"
+            onclick="callDonor('${donor.phone}')">
+            📞 Contact Donor
+            </button>
+        `;
+
+        list.appendChild(div);
+    });
 }
 
-let found=donors.filter(function(d){
-return d.blood===b;
-});
+function searchDonor(){
 
-if(found.length===0){
-r.innerHTML="<p>No donor found for "+b+"</p>";
-return;
+    let group=document.getElementById("searchGroup").value;
+
+    let results=document.getElementById("searchResults");
+
+    results.innerHTML="";
+
+    if(group===""){
+        alert("Please select a blood group.");
+        return;
+    }
+
+    let found=donors.filter(function(donor){
+        return donor.blood===group;
+    });
+
+    if(found.length===0){
+
+        results.innerHTML=
+        "<p>No donor found for this blood group.</p>";
+
+        return;
+    }
+
+    found.forEach(function(donor){
+
+        let div=document.createElement("div");
+
+        div.className="donor";
+
+        div.innerHTML=`
+            <h3>🩸 ${donor.name}</h3>
+            <p>Blood Group: ${donor.blood}</p>
+            <p>📍 ${donor.city}</p>
+            <button class="call"
+            onclick="callDonor('${donor.phone}')">
+            📞 Call Donor
+            </button>
+        `;
+
+        results.appendChild(div);
+    });
 }
 
-r.innerHTML="";
+function callDonor(phone){
 
-found.forEach(function(d){
-r.innerHTML+=
-"<div class='donor'><b>🩸 "+d.name+
-"</b><p>Blood: "+d.blood+
-"</p><p>📍 "+d.city+
-"</p><a href='tel:"+d.phone+
-"'>📞 Call Donor</a></div>";
-});
+    if(phone===""){
+        alert("Phone number is not available.");
+        return;
+    }
+
+    window.location.href="tel:"+phone;
 }
 
-function requestBlood(){
+function sendRequest(){
 
-let p=document.getElementById("patient").value;
-let h=document.getElementById("hospital").value;
-let c=document.getElementById("contact").value;
-let b=document.getElementById("needed").value;
+    let patient=document.getElementById("patientName").value;
+    let group=document.getElementById("requiredGroup").value;
+    let hospital=document.getElementById("hospital").value;
+    let phone=document.getElementById("emergencyPhone").value;
 
-if(p===""||h===""||c===""||b===""){
-alert("Please fill all details");
-return;
+    if(patient==="" || group==="" || hospital==="" || phone===""){
+        alert("Please fill all emergency details.");
+        return;
+    }
+
+    document.getElementById("requestMessage")
+    .style.display="block";
+
+    document.getElementById("patientName").value="";
+    document.getElementById("requiredGroup").value="";
+    document.getElementById("hospital").value="";
+    document.getElementById("emergencyPhone").value="";
 }
 
-alert("Emergency blood request sent!");
-
-}
+displayDonors();
 
 </script>
 
